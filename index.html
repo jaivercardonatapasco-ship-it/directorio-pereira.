@@ -8,10 +8,9 @@
 </head>
 <body>
 
-  <!-- Barra de Navegación Superior con Logo y Login -->
+  <!-- Barra de Navegación Superior -->
   <nav class="navbar">
     <div class="container nav-content">
-      <!-- Logo SVG Personalizado "Servicios Home" -->
       <a href="#" class="logo">
         <div class="logo-icon">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -25,25 +24,57 @@
         </div>
       </a>
 
-      <!-- Controles de Sesión -->
       <div class="nav-acciones" id="nav-acciones">
         <button id="btn-abrir-login" class="btn-login">Iniciar Sesión</button>
       </div>
     </div>
   </nav>
 
-  <!-- Hero Section Dinámico -->
+  <!-- Cinta Dinámica de Servicios -->
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span>💧 Plomería 24/7</span>
+      <span>⚡ Cortocircuitos y Tableros</span>
+      <span>🔑 Cerrajería Residencial</span>
+      <span>❄️ Aires Acondicionados y Neveras</span>
+      <span>🎨 Pintura y Drywall</span>
+      <span>🧹 Aseo Profundo y Hogar</span>
+      <span>🛠️ Reparaciones Generales en Pereira</span>
+      <span>💧 Plomería 24/7</span>
+      <span>⚡ Cortocircuitos y Tableros</span>
+      <span>🔑 Cerrajería Residencial</span>
+      <span>❄️ Aires Acondicionados y Neveras</span>
+      <span>🎨 Pintura y Drywall</span>
+      <span>🧹 Aseo Profundo y Hogar</span>
+    </div>
+  </div>
+
+  <!-- Hero Section con Estadísticas -->
   <header class="hero">
     <div class="hero-glow"></div>
     <div class="container hero-content">
-      <span class="pill-badge">⚡ Respuesta rápida en toda Pereira</span>
+      <span class="pill-badge">⚡ Atención rápida en Pereira y Dosquebradas</span>
       <h1>Soluciones para tu hogar a un <span class="texto-gradiente">clic de distancia</span></h1>
-      <p>Conecta directamente por WhatsApp con plomeros, electricistas, cerrajeros y técnicos verificados cerca de tu barrio.</p>
+      <p>Elige el servicio que necesitas, filtra por tu barrio y escríbele directo al técnico por WhatsApp sin intermediarios.</p>
       
-      <!-- Buscador Integrado -->
       <div class="buscador-hero">
         <span class="icono-buscar">🔍</span>
-        <input type="text" id="input-busqueda" placeholder="Buscar por barrio (Álamos, Cuba, Centro) o especialidad...">
+        <input type="text" id="input-busqueda" placeholder="Buscar por barrio (Álamos, Cuba, Pinares, Centro) o servicio...">
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <strong id="contador-total">14+</strong>
+          <span>Servicios Activos</span>
+        </div>
+        <div class="stat-box">
+          <strong>+57</strong>
+          <span>WhatsApp Directo</span>
+        </div>
+        <div class="stat-box">
+          <strong>24/7</strong>
+          <span>Emergencias</span>
+        </div>
       </div>
     </div>
   </header>
@@ -56,24 +87,32 @@
         <button class="btn-cat" data-categoria="plomeria">💧 Plomería</button>
         <button class="btn-cat" data-categoria="electricidad">⚡ Electricidad</button>
         <button class="btn-cat" data-categoria="cerrajeria">🔑 Cerrajería</button>
+        <button class="btn-cat" data-categoria="refrigeracion">❄️ Neveras y Aires</button>
+        <button class="btn-cat" data-categoria="hogar">🎨 Pintura y Hogar</button>
         <button class="btn-cat" data-categoria="reparaciones">🛠️ Reparaciones</button>
       </div>
 
       <button id="btn-abrir-modal" class="btn-registro">+ Postularme como Técnico</button>
     </section>
 
-    <!-- Banner de Modo Administrador (Solo visible al loguearse como Admin) -->
+    <!-- Banner de Modo Administrador -->
     <div id="banner-admin" class="banner-admin oculto">
       <div>
         <strong>🛡️ Panel de Administrador Activo:</strong> Puedes verificar técnicos pendientes o eliminar perfiles del directorio.
       </div>
     </div>
 
-    <!-- Grid de Tarjetas de Técnicos -->
+    <!-- Grid de Tarjetas de Servicios / Técnicos -->
     <section id="grid-tecnicos" class="grid-tecnicos">
       <!-- Se renderiza desde script.js -->
     </section>
   </main>
+
+  <!-- Botón Flotante de Emergencia WhatsApp -->
+  <a href="https://wa.me/573104567890?text=Hola%2C%20tengo%20una%20emergencia%20en%20el%20hogar%20en%20Pereira%20y%20necesito%20ayuda%20r%C3%A1pida." 
+     target="_blank" rel="noopener noreferrer" class="whatsapp-flotante" title="Emergencia por WhatsApp">
+    <span>💬 Emergencia 24/7</span>
+  </a>
 
   <!-- MODAL 1: Inicio de Sesión (Admin / Usuario) -->
   <div id="modal-login" class="modal oculto">
@@ -108,14 +147,16 @@
       <p class="subtitulo-modal">Tu perfil aparecerá en el directorio (sujeto a verificación del administrador).</p>
       
       <form id="form-tecnico">
-        <label for="nombre">Nombre completo o empresa:</label>
-        <input type="text" id="nombre" required placeholder="Ej. Carlos Andrés Mejía">
+        <label for="nombre">Nombre completo o servicio:</label>
+        <input type="text" id="nombre" required placeholder="Ej. Plomería Rápida Matecaña">
 
         <label for="categoria">Especialidad:</label>
         <select id="categoria" required>
           <option value="plomeria">Plomería</option>
           <option value="electricidad">Electricidad</option>
           <option value="cerrajeria">Cerrajería</option>
+          <option value="refrigeracion">Neveras y Aires</option>
+          <option value="hogar">Pintura y Hogar</option>
           <option value="reparaciones">Reparaciones Generales</option>
         </select>
 
