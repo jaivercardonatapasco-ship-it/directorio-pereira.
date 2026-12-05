@@ -1,4 +1,4 @@
-// Base de datos inicial (se combina con los registros guardados en localStorage)
+// Datos iniciales de técnicos en Pereira
 const tecnicosBase = [
   {
     id: 1,
@@ -38,27 +38,107 @@ const tecnicosBase = [
   }
 ];
 
-// Cargar datos guardados en el navegador o usar los base
-let tecnicos = JSON.parse(localStorage.getItem("directorio_pereira")) || tecnicosBase;
+// Estado global persistente
+let tecnicos = JSON.parse(localStorage.getItem("servicios_home_tecnicos")) || tecnicosBase;
+let sesionActual = JSON.parse(localStorage.getItem("servicios_home_sesion")) || null;
+let categoriaActual = "todos";
+let rolSeleccionadoLogin = "usuario";
 
 // Referencias al DOM
 const gridTecnicos = document.getElementById("grid-tecnicos");
 const inputBusqueda = document.getElementById("input-busqueda");
 const botonesCategoria = document.querySelectorAll(".btn-cat");
-const modal = document.getElementById("modal-registro");
-const btnAbrirModal = document.getElementById("btn-abrir-modal");
-const btnCerrarModal = document.getElementById("btn-cerrar-modal");
+const navAcciones = document.getElementById("nav-acciones");
+const bannerAdmin = document.getElementById("banner-admin");
+
+// Modales y Formularios
+const modalLogin = document.getElementById("modal-login");
+const modalRegistro = document.getElementById("modal-registro");
+const formLogin = document.getElementById("form-login");
 const formTecnico = document.getElementById("form-tecnico");
+const tabsRol = document.querySelectorAll(".tab-btn");
+const pistaAdmin = document.getElementById("pista-admin");
 
-let categoriaActual = "todos";
+// --- GESTIÓN DE SESIÓN (LOGIN / LOGOUT) ---
+function actualizarInterfazSesion() {
+  if (sesionActual) {
+    const iconoRol = sesionActual.rol === "admin" ? "🛡️ Admin:" : "👤";
+    navAcciones.innerHTML = `
+      <div class="usuario-pill">
+        <span>${iconoRol} <strong>${sesionActual.nombre}</strong></span>
+        <button id="btn-cerrar-sesion" class="btn-salir">Salir</button>
+      </div>
+    `;
 
-// Función para generar enlace directo a WhatsApp (Colombia +57)
+    document.getElementById("btn-cerrar-sesion").addEventListener("click", () => {
+      sesionActual = null;
+      localStorage.removeItem("servicios_home_sesion");
+      actualizarInterfazSesion();
+      renderizarTecnicos();
+    });
+
+    if (sesionActual.rol === "admin") {
+      bannerAdmin.classList.remove("oculto");
+    } else {
+      bannerAdmin.classList.add("oculto");
+    }
+  } else {
+    navAcciones.innerHTML = `<button id="btn-abrir-login" class="btn-login">Iniciar Sesión</button>`;
+    bannerAdmin.classList.add("oculto");
+    document.getElementById("btn-abrir-login").addEventListener("click", () => {
+      modalLogin.classList.remove("oculto");
+    });
+  }
+}
+
+// Cambio de pestaña Usuario / Administrador en el Login
+tabsRol.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabsRol.forEach(t => t.classList.remove("activo"));
+    tab.classList.add("activo");
+    rolSeleccionadoLogin = tab.dataset.rol;
+
+    if (rolSeleccionadoLogin === "admin") {
+      pistaAdmin.classList.remove("oculto");
+    } else {
+      pistaAdmin.classList.add("oculto");
+    }
+  });
+});
+
+// Procesar Inicio de Sesión
+formLogin.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const usuario = document.getElementById("login-usuario").value.trim();
+  const pass = document.getElementById("login-pass").value.trim();
+
+  if (rolSeleccionadoLogin === "admin") {
+    if (usuario.toLowerCase() === "admin" && pass === "1234") {
+      sesionActual = { nombre: "Administrador", rol: "admin" };
+    } else {
+      alert("Credenciales de administrador incorrectas. Usa usuario: admin / clave: 1234");
+      return;
+    }
+  } else {
+    sesionActual = { nombre: usuario, rol: "usuario" };
+  }
+
+  localStorage.setItem("servicios_home_sesion", JSON.stringify(sesionActual));
+  formLogin.reset();
+  modalLogin.classList.add("oculto");
+  actualizarInterfazSesion();
+  renderizarTecnicos();
+});
+
+// --- FUNCIONES DEL DIRECTORIO ---
 function generarEnlaceWhatsApp(tecnico) {
-  const mensaje = `Hola ${tecnico.nombre}, vi tu perfil en el Directorio de Servicios Pereira y necesito ayuda con un servicio de ${tecnico.categoria}.`;
+  const saludoUsuario = sesionActual && sesionActual.rol === "usuario" 
+    ? `Hola ${tecnico.nombre}, soy ${sesionActual.nombre}. Vi` 
+    : `Hola ${tecnico.nombre}, vi`;
+  const mensaje = `${saludoUsuario} tu perfil en Servicios Home Pereira y necesito ayuda con un servicio de ${tecnico.categoria}.`;
   return `https://wa.me/57${tecnico.telefono}?text=${encodeURIComponent(mensaje)}`;
 }
 
-// Renderizar tarjetas en pantalla
 function renderizarTecnicos() {
   const textoFiltro = inputBusqueda.value.toLowerCase().trim();
   gridTecnicos.innerHTML = "";
@@ -72,38 +152,65 @@ function renderizarTecnicos() {
   });
 
   if (filtrados.length === 0) {
-    gridTecnicos.innerHTML = `<p style="color: #94a3b8;">No se encontraron técnicos con esos criterios de búsqueda.</p>`;
+    gridTecnicos.innerHTML = `<p style="color: #94a3b8; grid-column: 1/-1; text-align: center; padding: 2rem;">No se encontraron técnicos con esos criterios.</p>`;
     return;
   }
+
+  const esAdmin = sesionActual && sesionActual.rol === "admin";
 
   filtrados.forEach(tecnico => {
     const card = document.createElement("article");
     card.className = "tarjeta";
 
-    const estadoVerificado = tecnico.verificado 
+    const badgeEstado = tecnico.verificado 
       ? `<span class="badge-verificado">✔ Verificado</span>` 
-      : `<span style="color: #facc15; font-size: 0.8rem;">⏳ Nuevo</span>`;
+      : `<span class="badge-pendiente">⏳ Pendiente</span>`;
+
+    const controlesAdminHTML = esAdmin ? `
+      <div class="admin-controles">
+        ${!tecnico.verificado ? `<button class="btn-admin-aprobar" onclick="aprobarTecnico(${tecnico.id})">✔ Verificar</button>` : ""}
+        <button class="btn-admin-eliminar" onclick="eliminarTecnico(${tecnico.id})">🗑️ Eliminar</button>
+      </div>
+    ` : "";
 
     card.innerHTML = `
       <div>
         <div class="tarjeta-header">
           <span class="badge-cat">${tecnico.categoria}</span>
-          ${estadoVerificado}
+          ${badgeEstado}
         </div>
         <h3>${tecnico.nombre}</h3>
-        <p class="barrio">📍 Zona: ${tecnico.barrio}</p>
-        <p class="desc" style="margin-top: 0.6rem;">${tecnico.descripcion}</p>
+        <p class="barrio">📍 ${tecnico.barrio}</p>
+        <p class="desc">${tecnico.descripcion}</p>
       </div>
-      <a href="${generarEnlaceWhatsApp(tecnico)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
-        Contactar por WhatsApp
-      </a>
+      <div>
+        <a href="${generarEnlaceWhatsApp(tecnico)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          💬 Contactar por WhatsApp
+        </a>
+        ${controlesAdminHTML}
+      </div>
     `;
 
     gridTecnicos.appendChild(card);
   });
 }
 
-// Eventos de filtros
+// Funciones globales para botones del Administrador
+window.aprobarTecnico = function(id) {
+  tecnicos = tecnicos.map(t => t.id === id ? { ...t, verificado: true } : t);
+  localStorage.setItem("servicios_home_tecnicos", JSON.stringify(tecnicos));
+  renderizarTecnicos();
+};
+
+window.eliminarTecnico = function(id) {
+  if (confirm("¿Seguro que deseas eliminar este técnico del directorio?")) {
+    tecnicos = tecnicos.filter(t => t.id !== id);
+    localStorage.setItem("servicios_home_tecnicos", JSON.stringify(tecnicos));
+    renderizarTecnicos();
+  }
+};
+
+// Filtros por categoría y búsqueda
 botonesCategoria.forEach(btn => {
   btn.addEventListener("click", () => {
     botonesCategoria.forEach(b => b.classList.remove("activo"));
@@ -115,26 +222,33 @@ botonesCategoria.forEach(btn => {
 
 inputBusqueda.addEventListener("input", renderizarTecnicos);
 
-// Eventos del Modal
-btnAbrirModal.addEventListener("click", () => modal.classList.remove("oculto"));
-btnCerrarModal.addEventListener("click", () => modal.classList.add("oculto"));
-window.addEventListener("click", (e) => {
-  if (e.target === modal) modal.classList.add("oculto");
+// Abrir y cerrar modales
+document.getElementById("btn-abrir-modal").addEventListener("click", () => {
+  modalRegistro.classList.remove("oculto");
 });
 
-// Registro de nuevo técnico con validación
+document.querySelectorAll(".cerrar").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.getElementById(btn.dataset.cerrar).classList.add("oculto");
+  });
+});
+
+window.addEventListener("click", (e) => {
+  if (e.target === modalLogin) modalLogin.classList.add("oculto");
+  if (e.target === modalRegistro) modalRegistro.classList.add("oculto");
+});
+
+// Registro de nuevo técnico
 formTecnico.addEventListener("submit", (e) => {
   e.preventDefault();
-
   const nombre = document.getElementById("nombre").value.trim();
   const categoria = document.getElementById("categoria").value;
   const telefono = document.getElementById("telefono").value.trim();
   const barrio = document.getElementById("barrio").value.trim();
   const descripcion = document.getElementById("descripcion").value.trim();
 
-  // Validación estricta de 10 dígitos numéricos
   if (!/^\d{10}$/.test(telefono)) {
-    alert("Por favor ingresa un número de celular válido de 10 dígitos.");
+    alert("Ingresa un número de celular colombiano válido de 10 dígitos.");
     return;
   }
 
@@ -149,12 +263,13 @@ formTecnico.addEventListener("submit", (e) => {
   };
 
   tecnicos.unshift(nuevoTecnico);
-  localStorage.setItem("directorio_pereira", JSON.stringify(tecnicos));
+  localStorage.setItem("servicios_home_tecnicos", JSON.stringify(tecnicos));
 
   formTecnico.reset();
-  modal.classList.add("oculto");
+  modalRegistro.classList.add("oculto");
   renderizarTecnicos();
 });
 
-// Inicializar vista
+// Inicializar aplicación
+actualizarInterfazSesion();
 renderizarTecnicos();
