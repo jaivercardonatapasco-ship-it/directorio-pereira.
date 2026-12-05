@@ -1,15 +1,15 @@
 :root {
-  --bg-main: #090d16;
-  --bg-card: #111827;
-  --bg-card-hover: #1e293b;
+  --bg-main: #070b14;
+  --bg-card: #101827;
+  --bg-card-hover: #172238;
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   --primary: #38bdf8;
   --secondary: #818cf8;
+  --accent-pink: #f472b6;
   --whatsapp: #22c55e;
   --whatsapp-hover: #16a34a;
   --danger: #ef4444;
-  --warning: #f59e0b;
   --border: rgba(255, 255, 255, 0.08);
 }
 
@@ -22,6 +22,9 @@
 
 body {
   background-color: var(--bg-main);
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.08) 0px, transparent 50%),
+    radial-gradient(at 85% 25%, rgba(129, 140, 248, 0.08) 0px, transparent 50%);
   color: var(--text-main);
   line-height: 1.6;
   display: flex;
@@ -32,19 +35,19 @@ body {
 
 .container {
   width: 92%;
-  max-width: 1150px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
 /* Navbar & Logo */
 .navbar {
-  background: rgba(9, 13, 22, 0.85);
-  backdrop-filter: blur(12px);
+  background: rgba(7, 11, 20, 0.85);
+  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 50;
-  padding: 0.9rem 0;
+  padding: 0.85rem 0;
 }
 
 .nav-content {
@@ -63,19 +66,19 @@ body {
 
 .logo-icon {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #090d16;
+  color: #070b14;
   width: 42px;
   height: 42px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.45);
   transition: transform 0.3s ease;
 }
 
 .logo:hover .logo-icon {
-  transform: rotate(-6deg) scale(1.05);
+  transform: rotate(-8deg) scale(1.06);
 }
 
 .logo-texto {
@@ -109,10 +112,10 @@ body {
 
 .btn-login {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #090d16;
+  color: #070b14;
   border: none;
   padding: 0.55rem 1.2rem;
-  border-radius: 8px;
+  border-radius: 9px;
   font-weight: 700;
   font-size: 0.9rem;
   cursor: pointer;
@@ -121,7 +124,7 @@ body {
 
 .btn-login:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
 }
 
 .usuario-pill {
@@ -142,25 +145,47 @@ body {
   font-weight: 700;
   cursor: pointer;
   font-size: 0.8rem;
-  margin-left: 0.4rem;
+}
+
+/* Cinta Marquee Animada */
+.marquee-bar {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(129, 140, 248, 0.12));
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  padding: 0.5rem 0;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: inline-flex;
+  gap: 2.2rem;
+  animation: desplazar 24s linear infinite;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #bae6fd;
+}
+
+@keyframes desplazar {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 /* Hero Section */
 .hero {
   position: relative;
-  padding: 3.5rem 0 2.5rem;
+  padding: 3.2rem 0 2.5rem;
   text-align: center;
   border-bottom: 1px solid var(--border);
 }
 
 .hero-glow {
   position: absolute;
-  top: -50px;
+  top: -40px;
   left: 50%;
   transform: translateX(-50%);
-  width: 600px;
-  height: 250px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, rgba(9, 13, 22, 0) 70%);
+  width: 680px;
+  height: 260px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(7, 11, 20, 0) 70%);
   pointer-events: none;
   z-index: -1;
 }
@@ -168,9 +193,9 @@ body {
 .pill-badge {
   display: inline-block;
   background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.35);
   color: var(--primary);
-  padding: 0.35rem 0.9rem;
+  padding: 0.35rem 0.95rem;
   border-radius: 20px;
   font-size: 0.8rem;
   font-weight: 600;
@@ -178,29 +203,29 @@ body {
 }
 
 .hero h1 {
-  font-size: 2.3rem;
+  font-size: 2.35rem;
   font-weight: 800;
-  max-width: 720px;
+  max-width: 740px;
   margin: 0 auto 0.8rem;
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
 .texto-gradiente {
-  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent-pink));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .hero p {
   color: var(--text-muted);
-  max-width: 600px;
+  max-width: 620px;
   margin: 0 auto 1.8rem;
   font-size: 1rem;
 }
 
 .buscador-hero {
-  max-width: 620px;
-  margin: 0 auto;
+  max-width: 640px;
+  margin: 0 auto 1.8rem;
   position: relative;
   display: flex;
   align-items: center;
@@ -215,19 +240,48 @@ body {
 .buscador-hero input {
   width: 100%;
   padding: 1rem 1.2rem 1rem 2.8rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(17, 24, 39, 0.9);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 24, 39, 0.95);
   color: var(--text-main);
   font-size: 1rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .buscador-hero input:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
+/* Estadísticas Hero */
+.stats-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.stat-box {
+  background: rgba(16, 24, 39, 0.8);
+  border: 1px solid var(--border);
+  padding: 0.7rem 1.4rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 130px;
+}
+
+.stat-box strong {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+
+.stat-box span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 /* Barra de Categorías */
@@ -250,10 +304,10 @@ body {
   background-color: var(--bg-card);
   color: var(--text-muted);
   border: 1px solid var(--border);
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.05rem;
   border-radius: 25px;
   cursor: pointer;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
   transition: all 0.25s ease;
 }
@@ -266,17 +320,17 @@ body {
 
 .btn-cat.activo {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #090d16;
+  color: #070b14;
   font-weight: 700;
   border-color: transparent;
-  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
 }
 
 .btn-registro {
   background: rgba(56, 189, 248, 0.1);
   color: var(--primary);
   border: 1px solid var(--primary);
-  padding: 0.55rem 1.2rem;
+  padding: 0.58rem 1.2rem;
   border-radius: 10px;
   cursor: pointer;
   font-weight: 600;
@@ -285,7 +339,7 @@ body {
 
 .btn-registro:hover {
   background: var(--primary);
-  color: #090d16;
+  color: #070b14;
 }
 
 /* Banner Admin */
@@ -299,33 +353,44 @@ body {
   font-size: 0.9rem;
 }
 
-/* Grid y Tarjetas Animadas */
+/* Grid y Tarjetas */
 .grid-tecnicos {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.4rem;
-  margin-bottom: 3.5rem;
+  gap: 1.35rem;
+  margin-bottom: 4rem;
 }
 
-@media (min-width: 650px) {
+@media (min-width: 640px) {
   .grid-tecnicos { grid-template-columns: repeat(2, 1fr); }
 }
 
-@media (min-width: 980px) {
+@media (min-width: 960px) {
   .grid-tecnicos { grid-template-columns: repeat(3, 1fr); }
 }
 
 .tarjeta {
-  background: linear-gradient(180deg, #131c2e 0%, #0f1624 100%);
+  position: relative;
+  background: linear-gradient(165deg, #131d31 0%, #0d1320 100%);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 1.5rem;
+  border-radius: 18px;
+  padding: 1.45rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.2rem;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   animation: aparecer 0.4s ease forwards;
+  overflow: hidden;
+}
+
+.tarjeta::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  opacity: 0.7;
 }
 
 @keyframes aparecer {
@@ -335,21 +400,22 @@ body {
 
 .tarjeta:hover {
   transform: translateY(-6px);
-  border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
 }
 
 .tarjeta-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
 }
 
 .badge-cat {
-  background: rgba(129, 140, 248, 0.15);
+  background: rgba(129, 140, 248, 0.16);
   color: #a5b4fc;
-  font-size: 0.75rem;
-  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  padding: 0.28rem 0.7rem;
   border-radius: 8px;
   text-transform: uppercase;
   font-weight: 700;
@@ -358,39 +424,39 @@ body {
 
 .badge-verificado {
   color: #4ade80;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  background: rgba(74, 222, 128, 0.1);
+  background: rgba(74, 222, 128, 0.12);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
 }
 
 .badge-pendiente {
   color: #fbbf24;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  background: rgba(251, 191, 36, 0.1);
+  background: rgba(251, 191, 36, 0.12);
   padding: 0.2rem 0.6rem;
   border-radius: 6px;
 }
 
 .tarjeta h3 {
-  font-size: 1.25rem;
-  margin-top: 0.7rem;
+  font-size: 1.2rem;
+  margin-top: 0.65rem;
   color: #fff;
 }
 
 .tarjeta .barrio {
   color: var(--primary);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   margin-top: 0.2rem;
 }
 
 .tarjeta .desc {
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: #cbd5e1;
-  margin-top: 0.7rem;
+  margin-top: 0.65rem;
 }
 
 .btn-whatsapp {
@@ -398,21 +464,44 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: var(--whatsapp);
+  background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #fff;
   text-decoration: none;
   font-weight: 700;
-  padding: 0.85rem;
-  border-radius: 10px;
-  transition: background 0.2s, transform 0.2s;
+  font-size: 0.92rem;
+  padding: 0.82rem;
+  border-radius: 11px;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
+  transition: transform 0.2s, filter 0.2s;
 }
 
 .btn-whatsapp:hover {
-  background-color: var(--whatsapp-hover);
+  filter: brightness(1.08);
   transform: scale(1.02);
 }
 
-/* Controles de Admin dentro de tarjeta */
+/* Botón Flotante Emergencia */
+.whatsapp-flotante {
+  position: fixed;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 0.8rem 1.2rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.45);
+  z-index: 60;
+  transition: transform 0.25s;
+}
+
+.whatsapp-flotante:hover {
+  transform: translateY(-4px) scale(1.04);
+}
+
+/* Controles Admin */
 .admin-controles {
   display: flex;
   gap: 0.5rem;
@@ -446,8 +535,8 @@ body {
   position: fixed;
   top: 0; left: 0;
   width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.8);
-  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -460,14 +549,14 @@ body {
 }
 
 .modal-contenido {
-  background: #111827;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #101827;
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 2rem;
-  border-radius: 16px;
+  border-radius: 18px;
   width: 100%;
   max-width: 440px;
   position: relative;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
 }
 
 .cerrar {
@@ -502,7 +591,6 @@ body {
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  transition: all 0.2s;
 }
 
 .tab-btn.activo {
@@ -545,17 +633,12 @@ input:focus, select:focus, textarea:focus {
   margin-top: 0.6rem;
   padding: 0.85rem;
   background: linear-gradient(135deg, var(--primary), var(--secondary));
-  color: #090d16;
+  color: #070b14;
   border: none;
   border-radius: 10px;
   font-weight: 800;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: transform 0.2s;
-}
-
-.btn-enviar:hover {
-  transform: translateY(-2px);
 }
 
 /* Footer */
